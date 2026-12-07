@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d18">
+<title>DroidZone | ألعاب أندرويد</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-icon">D</span><span>Droid<span class="accent">Zone</span><small>عالم ألعاب الأندرويد</small></span></a>
+  <nav><a href="#games">الألعاب</a><a href="#about">عن الموقع</a><button class="admin-open" id="adminOpen">لوحة الإدارة</button></nav>
+</header>
+<section class="hero">
+  <div class="hero-copy"><span class="eyebrow">وجهتك لألعاب أندرويد</span>
+    <h1>اكتشف لعبتك<br><span class="gradient">القادمة المفضلة</span></h1>
+    <p>تصفح مجموعة الألعاب، تعرّف على الإصدارات والتفاصيل، وحمّل لعبتك بسهولة.</p>
+    <a class="primary-btn" href="#games">تصفح الألعاب <b>←</b></a>
+  </div>
+  <div class="hero-art"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="phone"><div class="phone-screen"><div class="screen-dot"></div><div class="screen-title">PLAY<br><b>MORE.</b></div><div class="screen-bars"><i></i><i></i><i></i></div></div></div><div class="float-chip chip-a">🎮 ألعاب جديدة</div><div class="float-chip chip-b">⚡ تحميل سهل</div></div>
+</section>
+<main>
+  <section class="section-head" id="games"><div><span class="eyebrow">مكتبة الألعاب</span><h2>أحدث الألعاب</h2></div><div class="search-wrap"><span>⌕</span><input id="search" placeholder="ابحث عن لعبة..."></div></section>
+  <div class="filters"><button class="filter active" data-filter="all">الكل</button><button class="filter" data-filter="action">أكشن</button><button class="filter" data-filter="adventure">مغامرات</button><button class="filter" data-filter="racing">سباقات</button><button class="filter" data-filter="strategy">استراتيجية</button></div>
+  <div class="game-grid" id="gameGrid"></div>
+  <div class="empty hidden" id="empty">ماكو ألعاب تطابق بحثك حالياً.</div>
+  <section class="about" id="about"><div class="about-mark">DZ</div><div><span class="eyebrow">DroidZone</span><h2>كل ألعابك بمكان واحد</h2><p>منصة بسيطة لاستعراض ألعاب أندرويد ومعلوماتها وروابط تحميلها. تتم إضافة الألعاب وإدارتها من لوحة الإدارة.</p></div></section>
+</main>
+<footer><span>© <span id="year"></span> DroidZone</span><span>صُنع لعشّاق ألعاب أندرويد <b>♥</b></span></footer>
+
+<div class="modal hidden" id="adminModal"><div class="modal-card admin-card"><button class="close" data-close="adminModal">×</button>
+  <div id="loginView"><span class="eyebrow">إدارة الموقع</span><h2>دخول لوحة الإدارة</h2><p class="muted">هذه نسخة تجريبية محلية.</p><label>كلمة المرور<input id="adminPassword" type="password" placeholder="أدخل كلمة المرور"></label><button class="primary-btn full" id="loginBtn">دخول</button><p class="hint">كلمة المرور التجريبية: <b>dz2026</b></p></div>
+  <div id="dashboardView" class="hidden"><div class="dash-head"><div><span class="eyebrow">لوحة التحكم</span><h2>إدارة الألعاب</h2></div><button class="logout" id="logoutBtn">تسجيل خروج</button></div>
+    <form id="gameForm">
+      <input type="hidden" id="gameId">
+      <div class="form-grid">
+        <label>اسم اللعبة<input id="gameName" required placeholder="مثلاً: Shadow Fight 2"></label>
+        <label>الإصدار<input id="gameVersion" required placeholder="مثلاً: 2.38.0"></label>
+        <label>التصنيف<select id="gameCategory"><option value="action">أكشن</option><option value="adventure">مغامرات</option><option value="racing">سباقات</option><option value="strategy">استراتيجية</option><option value="other">أخرى</option></select></label>
+        <label>رابط التحميل<input id="gameLink" type="url" required placeholder="https://..."></label>
+        <label class="wide">وصف اللعبة<textarea id="gameDescription" required rows="3" placeholder="اكتب وصفاً واضحاً للعبة..."></textarea></label>
+        <label class="wide">صورة اللعبة<input id="gameImage" type="file" accept="image/*"><small>اختياري عند التعديل. يفضّل صورة مربعة أو أفقية.</small></label>
+      </div>
+      <div class="form-actions"><button class="primary-btn" type="submit" id="saveBtn">إضافة اللعبة</button><button class="secondary-btn hidden" type="button" id="cancelEdit">إلغاء التعديل</button></div>
+    </form>
+    <div class="admin-list"><h3>الألعاب المضافة</h3><div id="adminGames"></div></div>
+  </div>
+</div></div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body></html>
